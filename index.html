@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+        background-color: hsl(9, 48%, 95%);
+    }
+    .container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .input{
+        padding: 15px;
+        width: 400px;
+    }
+    .btn{
+        padding: 15px;
+        width: 100px;
+        background-color: hsl(9, 97%, 86%);
+    }
+    .notes{
+        width: 535px;
+        max-height: 500px;
+        border-radius: 5px;
+    }
+    .box1{
+        background-color:hsl(9, 88%, 90%);
+        height: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+    }
+    .line {
+        text-decoration: line-through;
+    }
+</style>
+<body>
+<div class="container">
+    <div class="smth">
+        <input class="input" type="text" placeholder="Write note...">
+        <button class="btn">Add</button>
+    </div>
+    <div class="notes"></div>
+
+</div>
+
+<script>
+const input = document.querySelector(".input");
+const button = document.querySelector(".btn");
+const notes = document.querySelector(".notes");
+
+button.addEventListener("click", function () {
+    if (input.value === "") return;
+
+    const box1 = document.createElement("div");
+    box1.classList.add("box1");
+
+    const p = document.createElement("p");
+    p.textContent = input.value;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    checkbox.addEventListener("change", function () {
+        p.classList.toggle("line");
+    });
+
+    box1.appendChild(p);
+    box1.appendChild(checkbox);
+    notes.appendChild(box1);
+
+    input.value = "";
+});
+</script>
+
+</body>
+</html>
